@@ -216,6 +216,35 @@ const getAfterImageForId = (id: string, title?: string): string => {
   return "/after image.png";
 };
 
+const getProductBottleImage = (id: string, title?: string): string => {
+  const lowercaseId = id.toLowerCase();
+  const lowercaseTitle = (title || "").toLowerCase();
+  
+  if (lowercaseId === "e-bap-powder-cleanser" || lowercaseId.includes("e-bap") || lowercaseTitle.includes("e-bap") || (lowercaseId.includes("powder") && lowercaseId.includes("cleanser"))) {
+    return encodeURI("/E-BAP Powder Cleanser left side image.png");
+  }
+  if (lowercaseId === "kira-60-c-tide-cream" || (lowercaseId.includes("kira") && lowercaseId.includes("cream")) || (lowercaseTitle.includes("kira") && lowercaseTitle.includes("cream"))) {
+    return encodeURI("/Kira 60˚ C-Tide Cream left side image.png");
+  }
+  if (lowercaseId.includes("kira") && lowercaseId.includes("serum") || lowercaseTitle.includes("kira") && lowercaseTitle.includes("serum") || lowercaseId.includes("tide-serum")) {
+    return encodeURI("/Kira 60˚ C-Tide Serum left side image.png");
+  }
+  if (lowercaseId.includes("kira") && lowercaseId.includes("mist") || lowercaseTitle.includes("kira") && lowercaseTitle.includes("mist") || lowercaseId.includes("tide-multi-mist")) {
+    return encodeURI("/Kira 60˚ C-Tide Multi Mist left side image.png");
+  }
+  if (lowercaseId.includes("cica") || lowercaseTitle.includes("cica")) {
+    return encodeURI("/Cica Pin Cell Skin Trigger (Set of 2) left side image.png");
+  }
+  if (lowercaseId === "galachione-ampoule-pad" || lowercaseId.includes("galachione") || lowercaseTitle.includes("galachione") || lowercaseId.includes("ampoule-pad") || lowercaseTitle.includes("ampoule pad")) {
+    return encodeURI("/Galachione Ampoule Pad left side image.png");
+  }
+  if (lowercaseId === "volume-shot-eye-cream" || lowercaseId.includes("volume") || lowercaseTitle.includes("volume") || lowercaseId.includes("eye-cream") || lowercaseTitle.includes("eye cream")) {
+    return encodeURI("/Volume Shot Eye Cream (Set of 2) left side image.png");
+  }
+  
+  return encodeURI("/peaches skin portrait image.png");
+};
+
 const getProductBullets = (productId: string): string[] => {
   const idLower = productId.toLowerCase();
   if (idLower.includes('e-bap') || idLower.includes('powder-cleanser')) {
@@ -617,68 +646,124 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 };
 
 // Helper component for key ingredients grid
-const KeyIngredientsSection: React.FC = () => {
-  const ingredients = [
+const KeyIngredientsSection: React.FC<{ product: Product }> = ({ product }) => {
+  const leftIngredients = [
     {
       title: "Avocado oil",
-      desc: "Deeply nourishes and moisturizes dry skin. Rich in fatty acids and vitamins A, D, and E, it helps improve skin elasticity and smoothness while soothing irritation.",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
       image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?q=80&w=400"
     },
     {
-      title: "Acacia Extract",
-      desc: "A natural humectant that draws moisture into the skin. It helps maintain hydration levels and supports a smooth, supple texture.",
-      image: "https://images.unsplash.com/photo-1515471209610-dae1c92d814e?q=80&w=400"
+      title: "Tangerine Extract",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
+      image: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?q=80&w=400"
     },
     {
       title: "Argan Oil",
-      desc: "Hydrates and softens the skin with essential fatty acids and antioxidants. Helps restore the skin barrier and provides anti-inflammatory benefits for sensitive or dry skin.",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
       image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=400"
-    },
-    {
-      title: "Aloe Juice",
-      desc: "Soothes and hydrates while calming irritated or inflamed skin. Packed with vitamins, enzymes, and amino acids, it boosts moisture retention and promotes overall skin health.",
-      image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=400"
     }
   ];
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-28 text-left">
-      <p className="text-[10px] sm:text-xs font-mono font-medium tracking-[0.25em] text-stone-400 uppercase mb-4">
-        KEY INGREDIENTS
-      </p>
-      
-      {/* Massive elegant Serif italic title matching Screenshot 1 */}
-      <h2 className="text-5xl sm:text-7xl lg:text-[84px] font-serif italic font-normal text-stone-900 tracking-tight leading-none mb-4">
-        Hydrators
-      </h2>
+  const rightIngredients = [
+    {
+      title: "Acacia Extract",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
+      image: "https://images.unsplash.com/photo-1515471209610-dae1c92d814e?q=80&w=400"
+    },
+    {
+      title: "Aloe Juice",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
+      image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=400"
+    },
+    {
+      title: "Annatto Oil",
+      desc: "Deeply nourishes and moisturizes dry skin. Rich in vitamins A, D, and E, it helps improve skin elasticity and smoothness.",
+      image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=400"
+    }
+  ];
 
-      {/* Styled center-indicator dot under heading to match Screenshot 1 */}
-      <div className="w-[30px] h-[30px] rounded-full border border-stone-200 bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.03)] mt-6 mb-20 ml-2">
-        <div className="w-[6px] h-[6px] bg-stone-900 rounded-full" />
+  const bottleImage = getProductBottleImage(product.id, product.title);
+
+  return (
+    <div className="max-w-7xl mx-auto px-2 sm:px-6 py-20 text-center select-none">
+      {/* Header */}
+      <div className="text-center mb-16 max-w-3xl mx-auto px-4">
+        <p className="text-[10px] sm:text-xs font-mono font-medium tracking-[0.25em] text-stone-400 uppercase mb-4">
+          KEY INGREDIENTS
+        </p>
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[70px] font-serif font-normal text-stone-900 leading-tight tracking-tight">
+          Look closer. Glow<br />
+          deeper. Every ingredient is<br />
+          <span className="italic font-serif">chosen with intention.</span>
+        </h2>
+        <div className="w-[30px] h-[30px] rounded-full border border-stone-200 bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.03)] mt-8 mx-auto">
+          <div className="w-[6px] h-[6px] bg-stone-900 rounded-full" />
+        </div>
       </div>
 
-      {/* Clean elegant 2-column grid with generous margins and exact sizes */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-16 lg:gap-y-20">
-        {ingredients.map((ing, idx) => (
-          <div key={idx} className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-            {/* Circle image frame - clean border and shadow, no thick ring padding */}
-            <div className="w-32 h-32 sm:w-[136px] sm:h-[136px] rounded-full overflow-hidden flex-shrink-0 relative shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-stone-200/40">
-              <img decoding="async" loading="lazy" 
-                src={ing.image} 
-                alt={ing.title} 
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
-              />
-            </div>
-            <div className="flex-1 text-center sm:text-left">
-              <h3 className="font-serif text-xl sm:text-[22px] text-stone-900 font-normal tracking-tight mb-2.5">
+      {/* Grid Layout: 3 Columns on both Mobile and Desktop */}
+      <div className="grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_1.1fr_1fr] gap-2 sm:gap-6 md:gap-12 lg:gap-16 items-center">
+        
+        {/* Left Column: Ingredients */}
+        <div className="flex flex-col gap-10 sm:gap-16 lg:gap-20">
+          {leftIngredients.map((ing, idx) => (
+            <div key={idx} className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 sm:w-20 sm:h-20 md:w-28 md:h-28 rounded-full overflow-hidden flex-shrink-0 relative shadow-md border border-stone-200/50 mb-3 sm:mb-4 bg-white">
+                <img 
+                  decoding="async" 
+                  loading="lazy" 
+                  src={ing.image} 
+                  alt={ing.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                />
+              </div>
+              <h3 className="font-serif text-[10px] sm:text-base md:text-lg lg:text-[22px] text-stone-900 font-normal tracking-tight mb-1 sm:mb-2">
                 {ing.title}
               </h3>
-              <p className="text-stone-500 font-sans text-xs sm:text-[14px] font-light leading-relaxed tracking-wide">
+              <p className="text-stone-500 font-sans text-[7px] sm:text-[10px] md:text-xs lg:text-[14px] font-light leading-snug sm:leading-relaxed tracking-wide max-w-[85px] sm:max-w-xs">
                 {ing.desc}
               </p>
             </div>
+          ))}
+        </div>
+
+        {/* Center Column: Product Bottle */}
+        <div className="flex justify-center items-center h-full">
+          <div className="relative w-full max-w-[90px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[320px] transition-transform duration-1000 hover:scale-105">
+            <img 
+              decoding="async" 
+              loading="lazy" 
+              src={bottleImage} 
+              alt={product.title} 
+              className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_50px_rgba(0,0,0,0.12)]" 
+            />
           </div>
-        ))}
+        </div>
+
+        {/* Right Column: Ingredients */}
+        <div className="flex flex-col gap-10 sm:gap-16 lg:gap-20">
+          {rightIngredients.map((ing, idx) => (
+            <div key={idx} className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 sm:w-20 sm:h-20 md:w-28 md:h-28 rounded-full overflow-hidden flex-shrink-0 relative shadow-md border border-stone-200/50 mb-3 sm:mb-4 bg-white">
+                <img 
+                  decoding="async" 
+                  loading="lazy" 
+                  src={ing.image} 
+                  alt={ing.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                />
+              </div>
+              <h3 className="font-serif text-[10px] sm:text-base md:text-lg lg:text-[22px] text-stone-900 font-normal tracking-tight mb-1 sm:mb-2">
+                {ing.title}
+              </h3>
+              <p className="text-stone-500 font-sans text-[7px] sm:text-[10px] md:text-xs lg:text-[14px] font-light leading-snug sm:leading-relaxed tracking-wide max-w-[85px] sm:max-w-xs">
+                {ing.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
       </div>
     </div>
   );
@@ -1754,8 +1839,8 @@ export const ProductMain: React.FC<ProductMainProps> = ({
     </div>
 
     {/* Section 7: Key Ingredients (Hydrators) */}
-    <div className="bg-[#FAF5F0] border-t border-b border-stone-200/60">
-      <KeyIngredientsSection />
+    <div className="bg-white border-t border-b border-stone-200/60">
+      <KeyIngredientsSection product={product} />
     </div>
 
     {/* Section 9: Glow Essentials Bundle (Routine builder) */}
